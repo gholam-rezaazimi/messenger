@@ -1,0 +1,182 @@
+layout:
+    page:
+        title = "Salam Chat"
+        dir = "rtl"
+        style:
+            margin = "0"
+            padding = "0"
+            font-family = "sans-serif"
+            background-color = "#ECE5DD"
+        end
+
+        // نوار بالای برنامه (هدر رنگی شبیه واتساپ)
+        div:
+            style:
+                background-color = "#075E54"
+                color = "#FFFFFF"
+                padding = "15px"
+                display = "flex"
+                justify-content = "space-between"
+                align-items = "center"
+                box-shadow = "0 2px 5px rgba(0,0,0,0.2)"
+            end
+
+            div:
+                span:
+                    text = "💬 پیام‌رسان سلام"
+                    style:
+                        font-size = "18px"
+                        font-weight = "bold"
+                    end
+                end
+                br:
+                end
+                span:
+                    text = "آنلاین"
+                    style:
+                        font-size = "12px"
+                        color = "#A7FFEB"
+                    end
+                end
+            end
+
+            span:
+                text = "📞  📹  ⋮"
+                style:
+                    font-size = "18px"
+                end
+            end
+        end
+
+        // بخش نمایش پیام‌ها (حباب‌های رنگی)
+        div:
+            id = "chat-box"
+            style:
+                padding = "15px"
+                height = "72vh"
+                overflow-y = "auto"
+                display = "flex"
+                flex-direction = "column"
+                gap = "10px"
+            end
+
+            // پیام دریافتی از مخاطب
+            div:
+                style:
+                    background-color = "#FFFFFF"
+                    color = "#111111"
+                    padding = "10px 14px"
+                    border-radius = "15px 15px 15px 2px"
+                    max-width = "75%"
+                    align-self = "flex-end"
+                    box-shadow = "0 1px 2px rgba(0,0,0,0.15)"
+                end
+                text = "سلام! اپلیکیشن پیام‌رسان جدیدت چطور پیش میره؟"
+                div:
+                    text = "14:20"
+                    style:
+                        font-size = "10px"
+                        color = "#888888"
+                        text-align = "left"
+                        margin-top = "4px"
+                    end
+                end
+            end
+
+            // پیام ارسالی شما (سبز روشن)
+            div:
+                style:
+                    background-color = "#DCF8C6"
+                    color = "#111111"
+                    padding = "10px 14px"
+                    border-radius = "15px 15px 2px 15px"
+                    max-width = "75%"
+                    align-self = "flex-start"
+                    box-shadow = "0 1px 2px rgba(0,0,0,0.15)"
+                end
+                text = "عالیه! الان با زبان سلام طراحی کردم و روی گوشی نصبش کردم 🚀"
+                div:
+                    text = "14:21 ✓✓"
+                    style:
+                        font-size = "10px"
+                        color = "#34B7F1"
+                        text-align = "left"
+                        margin-top = "4px"
+                    end
+                end
+            end
+        end
+
+        // نوار پایین برای نوشتن و ارسال پیام
+        div:
+            style:
+                position = "fixed"
+                bottom = "0"
+                width = "100%"
+                background-color = "#F0F0F0"
+                padding = "8px"
+                display = "flex"
+                align-items = "center"
+                gap = "8px"
+                box-sizing = "border-box"
+            end
+
+            input:
+                id = "msg-input"
+                type = "text"
+                placeholder = "پیام خود را بنویسید..."
+                style:
+                    flex = "1"
+                    padding = "12px 15px"
+                    border = "none"
+                    border-radius = "25px"
+                    outline = "none"
+                    font-size = "14px"
+                end
+            end
+
+            button:
+                text = "➤"
+                onclick = "sendMessage()"
+                style:
+                    background-color = "#128C7E"
+                    color = "#FFFFFF"
+                    border = "none"
+                    width = "45px"
+                    height = "45px"
+                    border-radius = "50%"
+                    font-size = "18px"
+                    cursor = "pointer"
+                end
+            end
+        end
+
+        script:
+            text = """
+            function sendMessage() {
+                var input = document.getElementById('msg-input');
+                var text = input.value.trim();
+                if (text === '') return;
+
+                var box = document.getElementById('chat-box');
+                var bubble = document.createElement('div');
+                bubble.style.backgroundColor = '#DCF8C6';
+                bubble.style.color = '#111111';
+                bubble.style.padding = '10px 14px';
+                bubble.style.borderRadius = '15px 15px 2px 15px';
+                bubble.style.maxWidth = '75%';
+                bubble.style.alignSelf = 'flex-start';
+                bubble.style.boxShadow = '0 1px 2px rgba(0,0,0,0.15)';
+                
+                var now = new Date();
+                var time = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+                
+                bubble.innerHTML = text + '<div style="font-size:10px; color:#34B7F1; text-align:left; margin-top:4px;">' + time + ' ✓✓</div>';
+                box.appendChild(bubble);
+                box.scrollTop = box.scrollHeight;
+                input.value = '';
+            }
+            """
+        end
+    end
+end
